@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guia grátis: marmitas da semana · Landing de captura (demo)</title>
+<meta name="description" content="Demonstração de landing page de captura com painel de contatos. Marca fictícia.">
+<meta name="theme-color" content="#24543a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4f7f1;--surface:#fff;--fg:#17251c;--muted:#5b6b60;--line:#dfe7da;--brand:#24543a;--brand-fg:#fff;--accent:#ff8a3d;--accent-fg:#1d140c;--soft:#e4efdf;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1611;--surface:#17211a;--fg:#e9f1ea;--muted:#a5b4a8;--line:#2a3a2e;--brand:#3b8a5e;--soft:#1d2a21;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.demo{background:var(--fg);color:var(--bg);font-size:12.5px;font-weight:600;padding-block:7px}
+.demo .wrap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.demo a{color:var(--bg);background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;text-decoration:none}
+.hero{padding-block:44px 56px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:26px}.hero{padding-block:26px 36px}}
+.logo{font-family:var(--display);font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px;margin-bottom:26px}
+.logo span{width:34px;height:34px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-size:18px}
+.tag{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--brand);background:var(--soft);border-radius:999px;padding:5px 12px}
+h1{font-family:var(--display);font-size:clamp(34px,5.4vw,56px);line-height:1.02;letter-spacing:-1px;margin:14px 0 14px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 20px}
+.bul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.bul li{display:flex;gap:10px}
+.bul li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.book{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;max-width:440px}
+.cover{flex:none;width:86px;height:112px;border-radius:6px 12px 12px 6px;background:linear-gradient(150deg,#2f6a49,#17251c);color:#fff;font-family:var(--display);font-weight:800;font-size:13px;line-height:1.05;padding:10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:6px 8px 0 var(--accent)}
+.book p{margin:0;font-size:14px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 24px 60px rgba(23,37,28,.12)}
+.card h2{font-family:var(--display);font-size:26px;line-height:1.1;margin:0 0 6px}
+.card .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+form{display:grid;gap:12px}
+label{font-size:13px;font-weight:700;display:grid;gap:5px}
+input{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.cons{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13px;color:var(--muted)}
+.cons input{width:auto;margin-top:3px}
+.go{border:0;border-radius:14px;background:var(--accent);color:var(--accent-fg);font:inherit;font-weight:800;font-size:17px;padding:16px;cursor:pointer}
+.err{color:#c2341b;font-size:13.5px;margin:0;min-height:1em}
+.small{font-size:12.5px;color:var(--muted);margin:0;text-align:center}
+.thanks{text-align:center}
+.thanks .big{font-size:56px}
+.dl{display:inline-block;margin-top:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:12px 18px}
+.proof{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:14px;color:var(--muted)}
+.faces{display:flex}
+.faces i{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);margin-left:-8px;display:block}
+.faces i:first-child{margin-left:0}
+section.strip{background:var(--surface);border-block:1px solid var(--line);padding-block:40px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.three div{background:var(--bg);border-radius:16px;padding:18px}
+.three b{display:block;font-family:var(--display);font-size:19px;margin-bottom:4px}
+.three p{margin:0;color:var(--muted);font-size:14.5px}
+footer{padding-block:26px 40px;text-align:center;font-size:13px;color:var(--muted)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="demo"><div class="wrap"><span>Demonstração · landing de captura com painel</span><a href="painel.html">Abrir painel do dono</a></div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="logo"><span aria-hidden="true">🥗</span>Marmita Esperta</div>
+    <span class="tag">E-book grátis · 28 páginas</span>
+    <h1>Monte as marmitas da semana em <em>2 horas</em> no domingo</h1>
+    <p class="lead">O guia com cardápio, lista de compras e passo a passo para comer bem a semana toda gastando menos.</p>
+    <ul class="bul">
+      <li>7 cardápios prontos, com lista de compras por cardápio</li>
+      <li>Como congelar sem deixar a comida sem gosto</li>
+      <li>Planilha de custo por marmita</li>
+    </ul>
+    <div class="book"><div class="cover"><span>GUIA</span><span>Marmitas da semana</span></div><p>Baixado por mais de <b>3.200 pessoas</b> no último mês. Chega no seu e-mail em segundos.</p></div>
+  </div>
+
+  <div class="card" id="formCard">
+    <div id="formView">
+      <h2>Receba o guia grátis</h2>
+      <p class="sub">Preencha e o link chega no seu e-mail e WhatsApp.</p>
+      <form id="f" novalidate>
+        <label>Seu nome<input id="nm" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+        <label>Seu melhor e-mail<input id="em" type="email" autocomplete="email" placeholder="voce@email.com"></label>
+        <label>WhatsApp<input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
+        <label class="cons"><input type="checkbox" id="ok"> <span>Aceito receber o guia e conteúdos da Marmita Esperta e li a <a href="privacidade.html">política de privacidade</a>. Posso cancelar quando quiser.</span></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="go" type="submit">Quero o guia grátis</button>
+        <p class="small">🔒 Seus dados ficam protegidos, conforme a LGPD.</p>
+      </form>
+      <div class="proof"><span class="faces" aria-hidden="true"><i style="background:#ff8a3d"></i><i style="background:#3b8a5e"></i><i style="background:#c98bd9"></i><i style="background:#5b8fd9"></i></span><span>+120 pessoas baixaram hoje</span></div>
+    </div>
+    <div id="thanks" class="thanks" hidden>
+      <div class="big" aria-hidden="true">🎉</div>
+      <h2>Pronto, <span id="tName"></span>!</h2>
+      <p class="sub">O guia foi enviado para o seu e-mail. Se não achar, olhe a caixa de spam.</p>
+      <a class="dl" href="#" id="dl">Baixar agora</a>
+      <p class="small" style="margin-top:16px">Na demonstração, seu cadastro já apareceu no <a href="painel.html">painel do dono</a>.</p>
+    </div>
+  </div>
+</div></header>
+
+<section class="strip"><div class="wrap three">
+  <div><b>Sem dieta maluca</b><p>Comida de verdade, com ingredientes de mercado de bairro.</p></div>
+  <div><b>Economia real</b><p>Quem segue o guia gasta em média 30% menos com almoço.</p></div>
+  <div><b>Feito para quem trabalha</b><p>Tudo pensado para preparar em uma tarde e esquentar em 3 minutos.</p></div>
+</div></section>
+
+<footer>Marmita Esperta é uma marca fictícia, criada para demonstração. <a href="privacidade.html">Política de privacidade</a> · <a href="https://ndnexoradigitalnd-hub.github.io/portfolio-demos/">Quero uma landing assim</a></footer>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id), LS="demo-captura-leads-v1";
+  const ok=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  $("wa").addEventListener("input",e=>{ let d=e.target.value.replace(/\D/g,"").slice(0,11); e.target.value = d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d; });
+  $("dl").addEventListener("click",e=>{ e.preventDefault(); $("dl").textContent="No site real, o PDF baixa aqui"; });
+  $("f").addEventListener("submit",e=>{
+    e.preventDefault();
+    const n=$("nm").value.trim(), m=$("em").value.trim(), w=$("wa").value.replace(/\D/g,"");
+    const err = n.length<2?"Digite seu nome.": !ok(m)?"Confira o e-mail, parece que falta algo.": w.length<10?"Digite o WhatsApp com DDD.": !$("ok").checked?"Para enviar o guia, precisamos do seu aceite.":"";
+    $("err").textContent=err; if(err) return;
+    const params=new URLSearchParams(location.search);
+    const lead={id:"l"+Date.now().toString(36), name:n, email:m, phone:w, at:new Date().toISOString(), stage:"novo", tags:["e-book"], pin:false, note:"", source:params.get("utm_source")||"Site", consent:true, fresh:true};
+    try{ localStorage.setItem(LS+"-pending", JSON.stringify([lead, ...(JSON.parse(localStorage.getItem(LS+"-pending"))||[])])); }catch{}
+    $("tName").textContent=n.split(" ")[0]; $("formView").hidden=true; $("thanks").hidden=false;
+  });
+})();
+</script>
+</body>
+</html>
