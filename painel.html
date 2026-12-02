@@ -2,179 +2,260 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Painel de contatos · Marmita Esperta (demo)</title>
-<meta name="theme-color" content="#17251c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de contatos — Marmita Esperta</title>
+<meta name="description" content="Painel do dono (demonstração): contatos da landing organizados em trilho de comandas, com aviso no celular, etapas, etiquetas, WhatsApp e e-mail prontos e exportação.">
+<meta name="theme-color" content="#0F1412">
+<meta property="og:title" content="Painel de contatos — demonstração">
+<meta property="og:description" content="Os contatos da landing chegam aqui como comandas. Marca fictícia.">
+<meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#f3f5f2;--surface:#fff;--fg:#17251c;--muted:#5b6b60;--line:#dfe5dc;--brand:#24543a;--brand-fg:#fff;--accent:#ff8a3d;--soft:#e7efe3;--wa:#1f9d55;--danger:#c2341b;
---body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1511;--surface:#18211b;--fg:#e9f1ea;--muted:#a5b4a8;--line:#2a372e;--brand:#3b8a5e;--soft:#1f2b23;color-scheme:dark}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45}
-[hidden]{display:none!important}
-a{color:inherit}
-.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.top{background:var(--fg);color:var(--bg);padding-block:14px}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.top h1{font-size:19px;margin:0;display:flex;align-items:center;gap:8px}
-.top a{color:var(--bg);font-weight:700;font-size:14px}
-.mode{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13.5px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;font-size:13.5px;border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none}
-.btn.main{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
-.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-.btn.danger{color:var(--danger)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:14px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-.stat span{font-size:12.5px;color:var(--muted)}
-.funnel{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
-.funnel button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-.funnel button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.funnel small{opacity:.7;margin-left:4px}
-.search{margin-top:10px}
-input,select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
-.list{display:grid;gap:10px;margin-top:12px;padding-bottom:40px}
-.lead{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
-.lead.new{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
-.lead .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.lead h3{margin:0;font-size:16px}
-.lead .meta{font-size:13px;color:var(--muted)}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tg{font-size:12px;font-weight:700;background:var(--soft);color:var(--brand);border-radius:6px;padding:2px 8px}
-.st{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;border-radius:6px;padding:3px 8px;white-space:nowrap}
-.pin{border:0;background:none;font-size:18px;cursor:pointer;padding:0 2px;line-height:1}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--surface);border-radius:20px 20px 0 0;max-height:90vh;overflow:auto;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px))}
-.sheet .wrap{max-width:620px;display:grid;gap:12px}
-.sheet h2{margin:0;font-size:21px}
-label{font-size:13px;font-weight:700;display:grid;gap:5px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--fg);color:var(--bg);border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;max-width:calc(100% - 32px)}
-.note{font-size:12.5px;color:var(--muted);margin:0}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@layer reset, tokens, base, layout, components, utilities;
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h, 72px); }
+  body { margin: 0; min-block-size: 100dvh; }
+  img, svg { display: block; max-inline-size: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; animation-delay: 0ms !important; } }
+}
+@layer base {
+  :focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; border-radius: 1px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  .skip { position: absolute; inset-inline-start: var(--space-3); inset-block-start: -100px; z-index: 100; padding: var(--space-3) var(--space-4); background: var(--ink); color: var(--bg); text-decoration: none; }
+  .skip:focus { inset-block-start: var(--space-3); }
+  .sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  a, button, summary, label:has(input) { cursor: pointer; }
+}
+
+@layer tokens {
+  :root {
+    --bg: #E4E8E3; --surface: #F8F9F6; --ink: #0F1412; --ink-2: #4E5853; --accent: #E0452B; --accent-ink: #F8F9F6;
+    --herb: #2F6B4F; --line: #C3CBC2; --rail: #0F1412; --danger: #B3321C; --focus: #E0452B;
+    --font-d: "Space Grotesk", system-ui, sans-serif; --font-b: "Space Grotesk", system-ui, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+    --step--1: .8125rem; --step-0: 1rem; --step-1: 1.25rem; --step-2: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
+    --r: 2px; --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+    --dur-s: 140ms; --dur-m: 360ms; --dur-l: 700ms;
+  }
+}
+@layer base {
+  body { background: var(--bg); color: var(--ink); font: 400 var(--step-0)/1.5 var(--font-b); }
+  h1, h2, h3 { font-family: var(--font-d); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; margin: 0; text-wrap: balance; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  button { font: inherit; }
+}
+@layer components {
+  .bar { position: sticky; inset-block-start: 0; z-index: 20; background: var(--ink); color: var(--bg); }
+  .bar__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); padding: var(--space-3) var(--space-4); }
+  .bar h1 { font-size: var(--step-1); }
+  .bar h1 small { display: block; font: 500 .6875rem/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #9AA59F; }
+  .bar__acts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-inline-start: auto; }
+  .btn { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 44px; padding-inline: var(--space-4); border: 1px solid currentColor; border-radius: var(--r); background: none; color: inherit; font: 500 var(--step--1)/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; cursor: pointer; transition: background var(--dur-s), color var(--dur-s); }
+  .bar .btn:hover { background: var(--bg); color: var(--ink); }
+  .btn--hot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn--hot:hover { background: var(--bg) !important; color: var(--ink) !important; }
+  .btn--on { border-color: #7FD1A6; color: #7FD1A6; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-block-end: 1px solid var(--ink); background: var(--surface); }
+  .stat { padding: var(--space-4); border-inline-end: 1px solid var(--line); }
+  .stat:last-child { border: 0; }
+  .stat b { display: block; font: 700 var(--step-2)/1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+  .stat span { font: 500 .75rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+  .stat.is-hot b { color: var(--accent); }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(2) { border-inline-end: 0; } .stat:nth-child(-n+2) { border-block-end: 1px solid var(--line); } }
+
+  .tools { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; padding: var(--space-3) var(--space-4); }
+  .tools input { flex: 1 1 220px; min-block-size: 44px; padding-inline: var(--space-3); border: 1px solid var(--ink); border-radius: var(--r); background: var(--surface); font: 400 var(--step-0)/1 var(--font-b); }
+  .tag-f { min-block-size: 44px; padding-inline: var(--space-3); border: 1px solid var(--line); border-radius: 999px; background: none; font: 500 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+  .tag-f[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* trilho de comandas: uma coluna por etapa do funil */
+  .board { display: grid; grid-template-columns: repeat(4, minmax(260px, 1fr)); gap: var(--space-3); padding: 0 var(--space-4) var(--space-8); overflow-x: auto; scroll-snap-type: x mandatory; }
+  .col { scroll-snap-align: start; display: grid; align-content: start; gap: var(--space-3); min-block-size: 50vh; }
+  .col__head { position: relative; display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-3) var(--space-2) var(--space-4); border-block-start: 6px solid var(--rail); font: 700 var(--step--1)/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+  .col__head::after { content: ""; position: absolute; inset-inline: 10%; inset-block-start: -6px; block-size: 6px; background: repeating-linear-gradient(90deg, transparent 0 18px, #59615C 18px 22px); }
+  .col[data-stage="novo"] .col__head { border-color: var(--accent); }
+  .col[data-stage="cliente"] .col__head { border-color: var(--herb); }
+  .col__head span { color: var(--ink-2); font-weight: 500; }
+  .empty { padding: var(--space-5) var(--space-3); border: 1px dashed var(--line); color: var(--ink-2); font: 400 var(--step--1)/1.5 var(--font-mono); }
+
+  .ticket { position: relative; background: var(--surface); padding: var(--space-4) var(--space-4) var(--space-3); box-shadow: 0 1px 0 var(--line), 0 6px 14px -10px color-mix(in srgb, var(--ink) 45%, transparent); --tooth: radial-gradient(circle at 6px 0, transparent 5px, var(--surface) 5.5px); }
+  .ticket::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -6px; block-size: 6px; background: var(--tooth) 0 0 / 12px 6px repeat-x; }
+  .ticket.is-fresh { animation: drop var(--dur-l) var(--ease-out); }
+  @keyframes drop { from { transform: translateY(-24px) rotate(-1.5deg); opacity: 0; } }
+  .ticket.is-pin { outline: 2px solid var(--ink); }
+  .t__top { display: flex; justify-content: space-between; gap: var(--space-2); font: 500 .6875rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+  .t__new { color: var(--accent); font-weight: 700; }
+  .ticket h3 { font-size: var(--step-1); margin-block: var(--space-2) var(--space-1); }
+  .t__c { font: 400 .8125rem/1.5 var(--font-mono); color: var(--ink-2); word-break: break-all; }
+  .t__tags { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-block: var(--space-2); }
+  .t__tags span { padding: 2px var(--space-2); border: 1px solid var(--ink); font: 500 .6875rem/1.4 var(--font-mono); text-transform: uppercase; }
+  .t__note { margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); background: color-mix(in srgb, var(--herb) 10%, transparent); border-inline-start: 2px solid var(--herb); font-size: var(--step--1); }
+  .t__acts { display: flex; flex-wrap: wrap; gap: var(--space-1); padding-block-start: var(--space-3); margin-block-start: var(--space-2); border-block-start: 1px dashed var(--line); }
+  .ib { display: inline-grid; place-items: center; min-inline-size: 44px; min-block-size: 44px; padding-inline: var(--space-2); border: 1px solid var(--line); border-radius: var(--r); background: none; color: var(--ink); font: 500 .6875rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; cursor: pointer; transition: border-color var(--dur-s), background var(--dur-s); }
+  .ib:hover { border-color: var(--ink); }
+  .ib[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .ib--wa { border-color: var(--herb); color: var(--herb); }
+  .ib--del.is-armed { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .t__move { min-block-size: 44px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font: 500 .75rem/1 var(--font-mono); padding-inline: var(--space-2); }
+  @media (max-width: 1100px) { .board { grid-template-columns: repeat(4, 82vw); } }
+
+  .dlg { inline-size: min(520px, 100vw - 24px); border: 2px solid var(--ink); border-radius: var(--r); padding: var(--space-5); background: var(--surface); color: var(--ink); }
+  .dlg::backdrop { background: color-mix(in srgb, var(--ink) 55%, transparent); }
+  .dlg[open] { animation: drop var(--dur-m) var(--ease-out); }
+  .dlg h2 { font-size: var(--step-2); margin-block-end: var(--space-4); }
+  .dlg label { display: grid; gap: var(--space-2); margin-block-end: var(--space-4); font: 500 .75rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+  .dlg :is(input, textarea) { min-block-size: 44px; padding: var(--space-3); border: 1px solid var(--ink); border-radius: var(--r); background: var(--bg); font: 400 var(--step-0)/1.4 var(--font-b); text-transform: none; letter-spacing: 0; }
+  .dlg__acts { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .dlg .btn { color: var(--ink); }
+  .dlg .btn--hot { color: var(--accent-ink); }
+  .toast { position: fixed; inset-inline: var(--space-4); inset-block-end: var(--space-4); z-index: 60; margin: 0 auto; max-inline-size: 440px; padding: var(--space-3) var(--space-4); background: var(--ink); color: var(--bg); font: 500 var(--step--1)/1.4 var(--font-mono); box-shadow: 4px 4px 0 var(--accent); animation: drop var(--dur-m) var(--ease-out); }
+  .help { padding: 0 var(--space-4) var(--space-4); margin: 0; font: 400 .75rem/1.5 var(--font-mono); color: var(--ink-2); }
+}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><h1>🥗 Painel de contatos</h1><a href="index.html">Ver a landing</a></div></div>
-<main class="wrap">
-  <div class="mode"><b>Demonstração em modo teste.</b> Os contatos ficam só neste aparelho. No sistema do cliente, o painel tem login, fica no Firebase em nome dele e avisa no celular a cada novo cadastro.</div>
-  <div class="bar">
-    <button class="btn main" type="button" id="notifBtn">🔔 Ativar avisos de novos contatos</button>
-    <button class="btn" type="button" id="simBtn">Simular novo cadastro</button>
-    <button class="btn" type="button" id="csvBtn">Exportar planilha</button>
-    <button class="btn" type="button" id="installBtn" hidden>Instalar no celular</button>
+<a class="skip" href="#quadro">Pular para os contatos</a>
+<header class="bar">
+  <div class="bar__in">
+    <h1><small>Painel do dono · demonstração</small>Contatos da Marmita Esperta</h1>
+    <div class="bar__acts">
+      <button class="btn btn--hot" type="button" id="notify">Avisar no celular</button>
+      <button class="btn" type="button" id="csv">Baixar planilha</button>
+      <a class="btn" href="index.html">Ver a landing</a>
+    </div>
   </div>
-  <div class="stats" id="stats"></div>
-  <div class="funnel" id="funnel" role="group" aria-label="Filtrar por etapa"></div>
-  <div class="search"><input id="q" type="search" placeholder="Buscar por nome, e-mail, telefone ou tag" aria-label="Buscar contato"></div>
-  <div class="list" id="list"></div>
+</header>
+<main id="quadro">
+  <section class="stats" id="stats" aria-label="Resumo"></section>
+  <div class="tools">
+    <label class="sr" for="q">Buscar contato</label><input id="q" type="search" placeholder="Buscar por nome, e-mail ou telefone">
+    <div id="tagf" role="group" aria-label="Filtrar por etiqueta" style="display:flex;flex-wrap:wrap;gap:var(--space-2)"></div>
+  </div>
+  <p class="help">Faça um cadastro na landing (em outra aba) e veja a comanda cair aqui. Os dados desta demonstração ficam só neste aparelho.</p>
+  <div class="board" id="board" aria-live="polite"></div>
 </main>
 
-<div class="sheet-bg" id="bg" hidden></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sT" hidden><div class="wrap">
-  <div class="row" style="justify-content:space-between"><h2 id="sT">Contato</h2><button class="btn" type="button" id="sClose">Fechar</button></div>
-  <div class="meta" id="sMeta"></div>
-  <label>Etapa do funil<select id="sStage"></select></label>
-  <label>Tags (separe por vírgula)<input id="sTags" placeholder="e-book, quente, indicação"></label>
-  <label>Anotações<textarea id="sNote" rows="3" placeholder="Ex.: pediu orçamento para 10 marmitas por semana"></textarea></label>
-  <label>Lembrete<input id="sRem" type="date"></label>
-  <div class="row"><button class="btn main" type="button" id="sSave">Salvar</button><button class="btn danger" type="button" id="sDel">Excluir contato (LGPD)</button></div>
-  <p class="note">“Excluir contato” apaga todos os dados da pessoa, como pede a LGPD quando ela solicita.</p>
-</div></div>
-
-<div class="toast" id="toast" hidden></div>
+<dialog class="dlg" id="noteD" aria-labelledby="noteT"><form method="dialog" id="noteF"><h2 id="noteT">Anotação</h2>
+  <label>O que você combinou com esse contato<textarea id="noteI" rows="3" maxlength="240"></textarea></label>
+  <label>Etiquetas, separadas por vírgula<input id="tagI" maxlength="80" placeholder="guia, vegetariano, empresa"></label>
+  <div class="dlg__acts"><button class="btn btn--hot" value="save">Salvar</button><button class="btn" value="cancel">Cancelar</button></div></form></dialog>
+<p class="toast" id="toast" role="status" hidden></p>
 
 <script>
-(function(){
-const $=id=>document.getElementById(id), LS="demo-captura-leads-v1";
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const STAGES=[["novo","Novo","#fff1cc","#7a5600"],["contato","Em contato","#e0ecff","#1f4f99"],["interessado","Interessado","#f1e4ff","#6a2f99"],["cliente","Cliente","#dff3e6","#1f6a3d"],["perdido","Perdido","#f1f1f1","#666"]];
-const SRC=["Instagram","Site","Anúncio Meta","Google","Indicação"];
-const NAMES=["Mariana Lopes","João Pedro Silva","Camila Rocha","Rafael Teixeira","Bianca Moura","Thiago Ramos","Larissa Prado","Felipe Andrade","Juliana Castro","Bruno Almeida","Patrícia Gomes","Lucas Barros"];
-function sample(){ const now=Date.now(); return NAMES.slice(0,9).map((n,i)=>({id:"s"+i,name:n,email:n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ /g,".")+"@exemplo.com",phone:"0000000000"+i,
-  at:new Date(now-(i*7+1)*3600e3).toISOString(),stage:["novo","novo","contato","interessado","cliente","novo","contato","perdido","interessado"][i],tags:i%3?["e-book"]:["e-book","quente"],pin:i===3,note:i===3?"Quer 10 marmitas por semana para a equipe.":"",source:SRC[i%5],consent:true,rem:""})); }
-let L; try{ L=JSON.parse(localStorage.getItem(LS)); }catch{} if(!Array.isArray(L)) L=sample();
-let filter="todos", editing=null;
-function save(){ try{ localStorage.setItem(LS,JSON.stringify(L)); }catch{} }
-function toast(t){ const e=$("toast"); e.textContent=t; e.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>e.hidden=true,2800); }
-function ago(iso){ const m=Math.round((Date.now()-new Date(iso))/60000); return m<1?"agora":m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} d`; }
-const fmtPhone=p=>p.length>=10?`(${p.slice(0,2)}) ${p.slice(2,p.length-4)}-${p.slice(-4)}`:p;
+const $ = id => document.getElementById(id), LS = "demo-captura-leads-v1";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const STAGES = [["novo", "Novos"], ["conversa", "Em conversa"], ["cliente", "Clientes"], ["perdido", "Não seguiu"]];
+const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? "agora" : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`; };
+const fmtTel = d => d.length >= 10 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d;
+function sample() {
+  const t = h => new Date(Date.now() - h * 3600000).toISOString();
+  return [
+    { id: "a1", name: "Rosana Teixeira", email: "rosana.t@exemplo.com", phone: "11900001111", at: t(2), stage: "novo", tags: ["guia"], pin: true, note: "", source: "Instagram" },
+    { id: "a2", name: "Marcos Vinícius", email: "marcosv@exemplo.com", phone: "21900002222", at: t(7), stage: "novo", tags: ["guia", "anúncio"], pin: false, note: "", source: "Anúncio" },
+    { id: "a3", name: "Lúcia Andrade", email: "lucia.andrade@exemplo.com", phone: "31900003333", at: t(26), stage: "conversa", tags: ["vegetariano"], pin: false, note: "Quer cardápio sem carne para duas pessoas.", source: "Site" },
+    { id: "a4", name: "Felipe Duarte", email: "felipe.d@exemplo.com", phone: "41900004444", at: t(50), stage: "cliente", tags: ["empresa"], pin: false, note: "Fechou 20 marmitas por semana para o escritório.", source: "Indicação" },
+    { id: "a5", name: "Tatiane Moura", email: "tati.moura@exemplo.com", phone: "51900005555", at: t(80), stage: "perdido", tags: ["guia"], pin: false, note: "Achou caro o frete.", source: "Instagram" }
+  ];
+}
+let L, q = "", tagF = "", delArmed = "", editing = null;
+try { L = JSON.parse(localStorage.getItem(LS)) || sample(); } catch { L = sample(); }
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(L)); } catch {} };
+function toast(t) { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").hidden = true, 3000); }
 
-function pullPending(){
-  let p=[]; try{ p=JSON.parse(localStorage.getItem(LS+"-pending"))||[]; localStorage.removeItem(LS+"-pending"); }catch{}
-  if(p.length){ L=[...p,...L]; save(); notify(p.length===1?`${p[0].name} acabou de se cadastrar`:`${p.length} novos cadastros`); }
-}
-function notify(body){
-  toast("🔔 Você tem novos dados coletados!");
-  try{ if("Notification" in window && Notification.permission==="granted"){
-    navigator.serviceWorker?.getRegistration().then(r=> r ? r.showNotification("Você tem novos dados coletados!",{body,icon:"icon.svg",tag:"lead"}) : new Notification("Você tem novos dados coletados!",{body}));
-  } }catch{}
+function msgWA(l) { return `Oi, ${l.name.split(" ")[0]}! Aqui é da Marmita Esperta. O guia chegou certinho no seu e-mail? Se quiser, te mando o cardápio desta semana com preço.`; }
+function msgMail(l) { return `mailto:${l.email}?subject=${encodeURIComponent("Seu guia Marmita Esperta")}&body=${encodeURIComponent(`Oi, ${l.name.split(" ")[0]}!\n\nO guia está em anexo. Qualquer dúvida sobre as receitas, é só responder este e-mail.\n\nMarmita Esperta`)}`; }
+
+function render() {
+  const total = L.length, novos = L.filter(l => l.stage === "novo").length, cli = L.filter(l => l.stage === "cliente").length;
+  const week = L.filter(l => Date.now() - new Date(l.at) < 7 * 864e5).length;
+  $("stats").innerHTML = [[novos, "novos", novos > 0], [week, "nos últimos 7 dias"], [cli, "viraram cliente"], [total ? Math.round(cli / total * 100) + "%" : "0%", "conversão"]].map(([n, t, hot]) => `<div class="stat${hot ? " is-hot" : ""}"><b>${n}</b><span>${t}</span></div>`).join("");
+  const tags = [...new Set(L.flatMap(l => l.tags))].sort();
+  $("tagf").innerHTML = [["", "Todas"], ...tags.map(t => [t, t])].map(([v, t]) => `<button class="tag-f" type="button" data-tagf="${esc(v)}" aria-pressed="${tagF === v}">${esc(t)}</button>`).join("");
+  const match = l => (!tagF || l.tags.includes(tagF)) && (!q || [l.name, l.email, l.phone].join(" ").toLowerCase().includes(q));
+  $("board").innerHTML = STAGES.map(([k, t]) => {
+    const list = L.filter(l => l.stage === k && match(l)).sort((a, b) => (b.pin - a.pin) || b.at.localeCompare(a.at));
+    return `<section class="col" data-stage="${k}" aria-label="${t}"><h2 class="col__head">${t}<span class="mono">${String(list.length).padStart(2, "0")}</span></h2>${list.length ? list.map(l => `
+      <article class="ticket${l.pin ? " is-pin" : ""}${l.fresh ? " is-fresh" : ""}" data-id="${l.id}">
+        <div class="t__top"><span>${l.fresh ? '<span class="t__new">novo · </span>' : ""}${esc(l.source)}</span><span>${ago(l.at)}</span></div>
+        <h3>${esc(l.name)}</h3>
+        <div class="t__c">${esc(l.email)}<br>${esc(fmtTel(l.phone))}</div>
+        ${l.tags.length ? `<div class="t__tags">${l.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        ${l.note ? `<p class="t__note">${esc(l.note)}</p>` : ""}
+        <div class="t__acts">
+          <a class="ib ib--wa" target="_blank" rel="noopener" href="https://wa.me/55${l.phone}?text=${encodeURIComponent(msgWA(l))}" aria-label="Chamar ${esc(l.name)} no WhatsApp">WhatsApp</a>
+          <a class="ib" href="${msgMail(l)}" aria-label="Mandar e-mail para ${esc(l.name)}">E-mail</a>
+          <button class="ib" type="button" data-pin="${l.id}" aria-pressed="${l.pin}" aria-label="Fixar no topo">Fixar</button>
+          <button class="ib" type="button" data-note="${l.id}">Nota</button>
+          <label class="sr" for="mv-${l.id}">Mover etapa</label><select class="t__move" id="mv-${l.id}" data-move="${l.id}">${STAGES.map(([sk, st]) => `<option value="${sk}" ${sk === l.stage ? "selected" : ""}>${st}</option>`).join("")}</select>
+          <button class="ib ib--del${delArmed === l.id ? " is-armed" : ""}" type="button" data-del="${l.id}" aria-label="Apagar os dados de ${esc(l.name)}">${delArmed === l.id ? "Confirmar" : "Apagar"}</button>
+        </div>
+      </article>`).join("") : `<p class="empty">${k === "novo" ? "Nenhum contato novo. Quando alguém pedir o guia, a comanda cai aqui." : "Nada nesta etapa."}</p>`}</section>`;
+  }).join("");
+  L.forEach(l => delete l.fresh);
 }
 
-function render(){
-  const today=L.filter(l=>Date.now()-new Date(l.at)<864e5).length;
-  const conv=L.length?Math.round(L.filter(l=>l.stage==="cliente").length/L.length*100):0;
-  const top=Object.entries(L.reduce((a,l)=>(a[l.source]=(a[l.source]||0)+1,a),{})).sort((a,b)=>b[1]-a[1])[0];
-  $("stats").innerHTML=`<div class="stat"><b>${L.length}</b><span>contatos no total</span></div><div class="stat"><b>${today}</b><span>nas últimas 24 h</span></div><div class="stat"><b>${conv}%</b><span>viraram clientes</span></div><div class="stat"><b>${esc(top?top[0]:"—")}</b><span>origem que mais traz</span></div>`;
-  $("funnel").innerHTML=[["todos","Todos"],...STAGES].map(s=>`<button type="button" data-f="${s[0]}" aria-pressed="${filter===s[0]}">${s[1]}<small>${s[0]==="todos"?L.length:L.filter(l=>l.stage===s[0]).length}</small></button>`).join("");
-  const q=$("q").value.trim().toLowerCase();
-  const rows=L.filter(l=>(filter==="todos"||l.stage===filter)&&(!q||[l.name,l.email,l.phone,...l.tags].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>(b.pin-a.pin)||(new Date(b.at)-new Date(a.at)));
-  $("list").innerHTML=rows.length?rows.map(l=>{ const st=STAGES.find(s=>s[0]===l.stage);
-    const first=l.name.split(" ")[0];
-    const waMsg=`Oi, ${first}! Aqui é da Marmita Esperta. Vi que você baixou nosso guia de marmitas. Conseguiu abrir? Posso te ajudar a montar o primeiro cardápio?`;
-    const mail=`mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent("Seu guia de marmitas chegou?")}&body=${encodeURIComponent(`Oi, ${first}!\n\nPassando para saber se você conseguiu baixar o guia. Qualquer dúvida é só responder este e-mail.\n\nAbraço,\nMarmita Esperta`)}`;
-    return `<article class="lead${l.fresh?" new":""}"><div class="hd"><div><h3>${esc(l.name)}</h3><div class="meta">${esc(fmtPhone(l.phone))} · ${esc(l.email)}</div><div class="meta">${ago(l.at)} · origem: ${esc(l.source)}${l.rem?` · lembrete ${esc(l.rem.split("-").reverse().join("/"))}`:""}</div></div>
-      <div class="row"><span class="st" style="background:${st[2]};color:${st[3]}">${st[1]}</span><button class="pin" type="button" data-pin="${l.id}" aria-pressed="${l.pin}" aria-label="${l.pin?"Desafixar":"Fixar no topo"}">${l.pin?"📌":"📍"}</button></div></div>
-      ${l.note?`<div class="meta" style="color:var(--fg)">📝 ${esc(l.note)}</div>`:""}
-      <div class="tags">${l.tags.map(t=>`<span class="tg">${esc(t)}</span>`).join("")}</div>
-      <div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waMsg)}">WhatsApp</a><a class="btn" href="${mail}">E-mail</a><button class="btn" type="button" data-next="${l.id}">Avançar etapa →</button><button class="btn" type="button" data-ed="${l.id}">Detalhes</button></div></article>`;}).join("")
-    :`<div class="empty">Nenhum contato aqui. Cadastre-se na <a href="index.html">landing</a> ou toque em “Simular novo cadastro”.</div>`;
+/* puxa os cadastros feitos na landing (mesmo aparelho) */
+function pull(first) {
+  let p = [];
+  try { p = JSON.parse(localStorage.getItem(LS + "-pending")) || []; localStorage.removeItem(LS + "-pending"); } catch {}
+  if (!p.length) return;
+  L = [...p, ...L.filter(l => !p.some(x => x.id === l.id))]; save(); render();
+  if (!first) { toast(p.length > 1 ? `${p.length} contatos novos chegaram.` : `Contato novo: ${p[0].name}.`); ping(p[0]); }
+  else toast(`${p.length} ${p.length > 1 ? "contatos novos" : "contato novo"} desde a última visita.`);
 }
-function openEd(id){ const l=L.find(x=>x.id===id); editing=l; l.fresh=false;
-  $("sT").textContent=l.name; $("sMeta").innerHTML=`${esc(fmtPhone(l.phone))} · ${esc(l.email)}<br>Cadastrado em ${new Date(l.at).toLocaleString("pt-BR")} · aceite LGPD: ${l.consent?"sim":"não"}`;
-  $("sStage").innerHTML=STAGES.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join(""); $("sStage").value=l.stage;
-  $("sTags").value=l.tags.join(", "); $("sNote").value=l.note||""; $("sRem").value=l.rem||""; $("sDel").textContent="Excluir contato (LGPD)"; $("sDel").dataset.armed="";
-  $("sheet").hidden=$("bg").hidden=false; }
-function closeEd(){ $("sheet").hidden=$("bg").hidden=true; editing=null; save(); render(); }
-$("sSave").onclick=()=>{ Object.assign(editing,{stage:$("sStage").value,tags:$("sTags").value.split(",").map(t=>t.trim()).filter(Boolean),note:$("sNote").value.trim(),rem:$("sRem").value}); closeEd(); toast("Contato salvo"); };
-$("sDel").onclick=()=>{ if(!$("sDel").dataset.armed){ $("sDel").dataset.armed="1"; $("sDel").textContent="Toque de novo para apagar tudo"; return; } L=L.filter(x=>x!==editing); closeEd(); toast("Contato e dados apagados"); };
-$("sClose").onclick=$("bg").onclick=closeEd;
-document.addEventListener("keydown",e=>{ if(e.key==="Escape" && editing) closeEd(); });
-document.addEventListener("click",e=>{
-  const f=e.target.closest("[data-f]"); if(f){ filter=f.dataset.f; render(); return; }
-  const p=e.target.closest("[data-pin]"); if(p){ const l=L.find(x=>x.id===p.dataset.pin); l.pin=!l.pin; save(); render(); return; }
-  const n=e.target.closest("[data-next]"); if(n){ const l=L.find(x=>x.id===n.dataset.next); const i=STAGES.findIndex(s=>s[0]===l.stage); l.stage=STAGES[Math.min(i+1,3)][0]; l.fresh=false; save(); render(); toast(`${l.name.split(" ")[0]}: ${STAGES.find(s=>s[0]===l.stage)[1]}`); return; }
-  const d=e.target.closest("[data-ed]"); if(d){ openEd(d.dataset.ed); }
+async function ping(l) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const opt = { body: `${l.name} pediu o guia. Toque para abrir o painel.`, icon: "icon.svg", tag: l.id };
+  try { const r = await navigator.serviceWorker?.getRegistration(); r ? r.showNotification("Contato novo na Marmita Esperta", opt) : new Notification("Contato novo na Marmita Esperta", opt); } catch {}
+}
+function notifyState() {
+  const b = $("notify"), ok = "Notification" in window;
+  if (!ok) { b.textContent = "Aviso indisponível aqui"; b.disabled = true; return; }
+  const on = Notification.permission === "granted";
+  b.textContent = on ? "Aviso ligado" : Notification.permission === "denied" ? "Aviso bloqueado no navegador" : "Avisar no celular";
+  b.classList.toggle("btn--on", on); b.classList.toggle("btn--hot", !on);
+}
+$("notify").addEventListener("click", async () => {
+  if (Notification.permission === "granted") { ping({ id: "teste", name: "Teste" }); toast("Aviso de teste enviado."); return; }
+  await Notification.requestPermission(); notifyState();
+  if (Notification.permission === "granted") toast("Pronto. Contato novo vai apitar neste aparelho.");
 });
-$("q").addEventListener("input",render);
-$("simBtn").onclick=()=>{ const n=NAMES[Math.floor(Math.random()*NAMES.length)];
-  L.unshift({id:"l"+Date.now().toString(36),name:n,email:n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ /g,".")+"@exemplo.com",phone:"00000000000",at:new Date().toISOString(),stage:"novo",tags:["e-book"],pin:false,note:"",source:SRC[Math.floor(Math.random()*5)],consent:true,fresh:true,rem:""});
-  save(); render(); notify(`${n} acabou de se cadastrar`); };
-$("csvBtn").onclick=()=>{ const head=["Nome","E-mail","WhatsApp","Etapa","Tags","Origem","Cadastro","Anotações"];
-  const rows=L.map(l=>[l.name,l.email,l.phone,STAGES.find(s=>s[0]===l.stage)[1],l.tags.join(" | "),l.source,new Date(l.at).toLocaleString("pt-BR"),l.note||""]);
-  const csv="﻿"+[head,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\n");
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="contatos.csv"; a.click(); toast("Planilha baixada"); };
-function notifState(){ if(!("Notification" in window)){ $("notifBtn").textContent="🔔 Avisos: instale o app no celular"; return; }
-  if(Notification.permission==="granted") $("notifBtn").textContent="🔔 Avisos ativados"; if(Notification.permission==="denied") $("notifBtn").textContent="🔕 Avisos bloqueados no navegador"; }
-$("notifBtn").onclick=async()=>{ if(!("Notification" in window)){ toast("No iPhone, primeiro adicione o painel à tela de início."); return; }
-  const r=await Notification.requestPermission(); notifState(); if(r==="granted") notify("Pronto! Você vai ser avisado a cada novo contato."); };
-let deferred; addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; $("installBtn").hidden=false; });
-$("installBtn").onclick=()=>{ deferred?.prompt(); };
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
-addEventListener("storage",e=>{ if(e.key===LS+"-pending"&&e.newValue){ pullPending(); render(); } });
-addEventListener("focus",()=>{ pullPending(); render(); });
-pullPending(); notifState(); render();
-})();
+$("csv").addEventListener("click", () => {
+  const head = ["Nome", "E-mail", "WhatsApp", "Etapa", "Etiquetas", "Origem", "Data", "Anotação"];
+  const rows = L.map(l => [l.name, l.email, fmtTel(l.phone), STAGES.find(s => s[0] === l.stage)[1], l.tags.join(" "), l.source, new Date(l.at).toLocaleString("pt-BR"), l.note]);
+  const csv = "﻿" + [head, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `contatos-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  toast("Planilha baixada. Abre no Excel e no Google Planilhas.");
+});
+$("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+document.addEventListener("click", e => {
+  const t = e.target;
+  const tf = t.closest("[data-tagf]"); if (tf) { tagF = tf.dataset.tagf; render(); return; }
+  const p = t.closest("[data-pin]"); if (p) { const l = L.find(x => x.id === p.dataset.pin); l.pin = !l.pin; save(); render(); return; }
+  const n = t.closest("[data-note]"); if (n) { editing = L.find(x => x.id === n.dataset.note); $("noteI").value = editing.note; $("tagI").value = editing.tags.join(", "); $("noteD").showModal(); return; }
+  const d = t.closest("[data-del]"); if (d) {
+    if (delArmed !== d.dataset.del) { delArmed = d.dataset.del; render(); setTimeout(() => { if (delArmed === d.dataset.del) { delArmed = ""; render(); } }, 4000); return; }
+    const l = L.find(x => x.id === d.dataset.del); L = L.filter(x => x.id !== l.id); delArmed = ""; save(); render(); toast(`Dados de ${l.name} apagados, como pede a LGPD.`);
+  }
+});
+document.addEventListener("change", e => { const m = e.target.closest("[data-move]"); if (m) { const l = L.find(x => x.id === m.dataset.move); l.stage = m.value; save(); render(); toast(`${l.name.split(" ")[0]} foi para “${STAGES.find(s => s[0] === l.stage)[1]}”.`); } });
+$("noteD").addEventListener("close", () => {
+  if ($("noteD").returnValue === "save" && editing) { editing.note = $("noteI").value.trim(); editing.tags = $("tagI").value.split(",").map(s => s.trim().toLowerCase()).filter(Boolean); save(); render(); toast("Anotação salva."); }
+  editing = null;
+});
+addEventListener("storage", e => { if (e.key === LS + "-pending") pull(false); });
+setInterval(() => pull(false), 4000);
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+notifyState(); render(); pull(true);
 </script>
 </body>
 </html>
