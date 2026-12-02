@@ -139,6 +139,30 @@
   .demo { position: fixed; inset-inline-end: var(--space-4); inset-block-end: var(--space-4); z-index: 20; display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: var(--space-4); background: var(--ink); color: var(--bg); text-decoration: none; font: 500 var(--step--1)/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; box-shadow: 3px 3px 0 var(--accent); }
   .demo:hover { background: var(--herb); }
 }
+
+/* ===== Celular (a maioria chega pelo anúncio, no celular) ===== */
+.ldock { display: none; }
+@media (max-width: 640px) {
+  :root { --step--1: .875rem; --step-4: clamp(2.3rem, 1.5rem + 5vw, 2.75rem); }
+  .hero { padding-block: var(--space-6) var(--space-7); }
+  .hero h1 { margin-block: var(--space-4); }
+  .hero ul { font-size: .875rem; }
+  .slot { margin-block-start: var(--space-6) !important; }
+  .label { box-shadow: 4px 4px 0 var(--ink); }
+  .label form, .label__out { padding: var(--space-4); }
+  .field { font-size: .8125rem; }
+  .field input { font-size: 16px; min-block-size: 52px; }
+  .fine { font-size: .8125rem; }
+  .label button[type="submit"], .label .send { min-block-size: 56px; }
+  .top small { display: none; }
+  .foot a, .brand { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .demo { position: static; display: flex; justify-content: center; margin: 0 var(--space-4) var(--space-5); }
+  .ldock { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 30; display: block; padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 95%, transparent); border-block-start: 2px solid var(--ink); transform: translateY(110%); transition: transform var(--dur-m, 300ms) steps(4, end); }
+  .ldock.is-on { transform: none; }
+  .ldock a { display: grid; place-items: center; min-block-size: 52px; background: var(--accent); color: #fff; font: 600 1rem/1 var(--font-b); text-decoration: none; }
+  .ldock small { font: 400 .75rem/1 var(--font-mono); opacity: .85; }
+  body { padding-block-end: 76px; }
+}
 </style>
 </head>
 <body>
@@ -226,6 +250,15 @@
 
 <footer class="foot"><div class="wrap foot__in"><span>Marmita Esperta é uma marca fictícia, criada para demonstração.</span><span><a href="privacidade.html">Política de privacidade</a> · <a href="https://ndnexoradigitalnd-hub.github.io/portfolio-demos/">outras demonstrações</a></span></div></footer>
 <a class="demo" href="painel.html">Abrir painel do dono</a>
+<nav class="ldock" id="ldock" aria-label="Pegar o guia"><a href="#f">Quero o guia grátis</a></nav>
+<script>
+(() => { const d = document.getElementById("ldock"), f = document.querySelector(".label"); let seen = false;
+  const up = () => d.classList.toggle("is-on", !seen && scrollY > 120);
+  if (f && "IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; up(); }, { threshold: .15 }).observe(f);
+  addEventListener("scroll", up, { passive: true });
+  d.querySelector("a").addEventListener("click", e => { e.preventDefault(); f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); setTimeout(() => document.querySelector("#f input")?.focus({ preventScroll: true }), 450); });
+})();
+</script>
 
 <script>
 const $ = id => document.getElementById(id), LS = "demo-captura-leads-v1";
