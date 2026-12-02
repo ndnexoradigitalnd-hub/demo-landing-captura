@@ -120,6 +120,21 @@
   .toast { position: fixed; inset-inline: var(--space-4); inset-block-end: var(--space-4); z-index: 60; margin: 0 auto; max-inline-size: 440px; padding: var(--space-3) var(--space-4); background: var(--ink); color: var(--bg); font: 500 var(--step--1)/1.4 var(--font-mono); box-shadow: 4px 4px 0 var(--accent); animation: drop var(--dur-m) var(--ease-out); }
   .help { padding: 0 var(--space-4) var(--space-4); margin: 0; font: 400 .75rem/1.5 var(--font-mono); color: var(--ink-2); }
 }
+
+/* ===== Celular ===== */
+.jump { display: none; }
+@media (max-width: 760px) {
+  :root { --step--1: .8125rem; }
+  .board { grid-template-columns: repeat(4, calc(100vw - 40px)); gap: var(--space-3); scroll-padding-inline: var(--space-4); padding-block-end: var(--space-7); }
+  .jump { position: sticky; inset-block-start: var(--bar-h, 0px); z-index: 15; display: flex; gap: var(--space-2); overflow-x: auto; padding: var(--space-2) var(--space-4); background: var(--bg); border-block-end: 1px solid var(--line); scrollbar-width: none; }
+  .jump button { flex: none; min-block-size: 44px; padding-inline: var(--space-3); border: 1px solid var(--line); background: var(--surface, var(--bg)); color: var(--ink); font: 600 .8125rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+  .jump button span { margin-inline-start: var(--space-2); color: var(--ink-2); font-weight: 500; }
+  .jump button[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .jump button[aria-current="true"] span { color: inherit; }
+  :is(input, select, textarea) { font-size: 16px !important; }
+  .ticket button, .ticket a, .ticket select, .tag-f { min-block-size: 44px; }
+  .ticket { font-size: .9375rem; }
+}
 </style>
 </head>
 <body>
@@ -141,6 +156,7 @@
     <div id="tagf" role="group" aria-label="Filtrar por etiqueta" style="display:flex;flex-wrap:wrap;gap:var(--space-2)"></div>
   </div>
   <p class="help">Faça um cadastro na landing (em outra aba) e veja a comanda cair aqui. Os dados desta demonstração ficam só neste aparelho.</p>
+  <nav class="jump" id="jump" aria-label="Ir para a etapa"></nav>
   <div class="board" id="board" aria-live="polite"></div>
 </main>
 
@@ -256,6 +272,18 @@ addEventListener("storage", e => { if (e.key === LS + "-pending") pull(false); }
 setInterval(() => pull(false), 4000);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 notifyState(); render(); pull(true);
+
+/* celular: atalhos para cada coluna do funil */
+(() => {
+  const board = document.getElementById("board"), jump = document.getElementById("jump"); if (!board || !jump) return;
+  const bar = document.querySelector(".bar"); const setH = () => bar && document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px"); setH(); addEventListener("resize", setH);
+  const build = () => { const cols = [...board.querySelectorAll(".col")];
+    jump.innerHTML = cols.map((c, i) => { const h = c.querySelector(".col__head"); const n = h.querySelector("span")?.textContent || ""; return `<button type="button" data-i="${i}">${(h.firstChild?.textContent || "").trim()}<span>${n}</span></button>`; }).join(""); mark(); };
+  const mark = () => { const w = board.querySelector(".col")?.offsetWidth || 1; const i = Math.round(board.scrollLeft / (w + 12)); jump.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", String(k === i))); };
+  jump.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const c = board.querySelectorAll(".col")[+b.dataset.i]; board.scrollTo({ left: c.offsetLeft - board.offsetLeft - 16, behavior: "smooth" }); });
+  board.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true });
+  new MutationObserver(build).observe(board, { childList: true }); build();
+})();
 </script>
 </body>
 </html>
