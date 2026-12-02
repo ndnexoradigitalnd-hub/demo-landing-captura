@@ -2,39 +2,72 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Política de privacidade · Marmita Esperta (demo)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidade — Marmita Esperta</title>
+<meta name="description" content="Como a Marmita Esperta (marca fictícia de demonstração) usa nome, e-mail e WhatsApp de quem pede o guia, conforme a LGPD.">
+<meta name="theme-color" content="#EEF0EC">
+<meta property="og:title" content="Política de privacidade — Marmita Esperta (demonstração)">
+<meta property="og:type" content="article">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#f4f7f1;--fg:#17251c;--muted:#5b6b60;--line:#dfe7da}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1611;--fg:#e9f1ea;--muted:#a5b4a8;--line:#2a3a2e;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:32px 16px 60px}
-h1{font-size:30px;line-height:1.15}
-h2{font-size:19px;margin-top:28px}
-p,li{color:var(--muted)}
-a{color:inherit}
-.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+@layer reset, tokens, base, layout, components, utilities;
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h, 72px); }
+  body { margin: 0; min-block-size: 100dvh; }
+  img, svg { display: block; max-inline-size: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; animation-delay: 0ms !important; } }
+}
+@layer base {
+  :focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; border-radius: 1px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  .skip { position: absolute; inset-inline-start: var(--space-3); inset-block-start: -100px; z-index: 100; padding: var(--space-3) var(--space-4); background: var(--ink); color: var(--bg); text-decoration: none; }
+  .skip:focus { inset-block-start: var(--space-3); }
+  .sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  a, button, summary, label:has(input) { cursor: pointer; }
+}
+
+@layer tokens { :root { --bg: #EEF0EC; --ink: #0F1412; --ink-2: #4E5853; --accent: #E0452B; --accent-ink: #F8F9F6; --line: #C9D1C8; --focus: #E0452B;
+  --font-d: "Space Grotesk", system-ui, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-7: 48px; --space-8: 64px; } }
+@layer base { body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.7 var(--font-d); } a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .2em; } }
+@layer components {
+  .doc { display: grid; grid-template-columns: 12rem minmax(0, 65ch); gap: var(--space-5) var(--space-7); inline-size: min(1000px, 100% - 2 * var(--space-4)); margin: 0 auto; padding-block: var(--space-8); }
+  .doc__side { font: 400 .8125rem/1.6 var(--font-mono); color: var(--ink-2); position: sticky; inset-block-start: var(--space-5); align-self: start; }
+  .doc__side a { display: block; min-block-size: 32px; }
+  h1 { font: 600 clamp(2rem, 1.5rem + 2.4vw, 3.2rem)/1.02 var(--font-d); letter-spacing: -.035em; margin: 0 0 var(--space-5); text-wrap: balance; }
+  h2 { font: 600 1.25rem/1.2 var(--font-d); letter-spacing: -.02em; margin: var(--space-7) 0 var(--space-3); padding-block-start: var(--space-3); border-block-start: 2px solid var(--ink); scroll-margin-top: var(--space-5); }
+  h2 span { font: 500 .8125rem/1 var(--font-mono); color: var(--accent); margin-inline-end: var(--space-3); }
+  p, li { text-wrap: pretty; }
+  .meta { font: 400 .8125rem/1.6 var(--font-mono); color: var(--ink-2); }
+  @media (max-width: 760px) { .doc { grid-template-columns: 1fr; } .doc__side { position: static; } }
+}
 </style>
 </head>
 <body>
-<main>
-<p><a href="index.html">← Voltar</a></p>
-<h1>Política de privacidade</h1>
-<p class="box">Modelo de demonstração para a marca fictícia Marmita Esperta. No projeto do cliente, este texto é ajustado com os dados reais da empresa.</p>
-<h2>1. Quais dados coletamos</h2>
-<p>Nome, e-mail e WhatsApp informados no formulário, além da data do cadastro e da origem da visita (por exemplo, Instagram ou anúncio).</p>
-<h2>2. Para que usamos</h2>
-<ul><li>Enviar o material pedido (o guia).</li><li>Mandar conteúdos e ofertas relacionados, se você aceitou.</li><li>Entender quais canais trazem mais interessados.</li></ul>
-<h2>3. Base legal</h2>
-<p>Consentimento, dado ao marcar a caixa de aceite no formulário (art. 7º, I, da LGPD).</p>
-<h2>4. Com quem compartilhamos</h2>
-<p>Apenas com os serviços que guardam e enviam os dados por nós (hospedagem, banco de dados e ferramenta de e-mail). Não vendemos seus dados.</p>
-<h2>5. Por quanto tempo guardamos</h2>
-<p>Enquanto você quiser receber nossos conteúdos. Depois que você pedir para sair, apagamos em até 15 dias.</p>
-<h2>6. Seus direitos</h2>
-<p>Você pode pedir para ver, corrigir ou apagar seus dados, e retirar o consentimento a qualquer momento, respondendo qualquer mensagem nossa ou escrevendo para o e-mail de contato da empresa.</p>
-<h2>7. Contato do responsável</h2>
-<p>Marmita Esperta (fictícia) · contato@exemplo.com</p>
-</main>
+<a class="skip" href="#texto">Pular para o texto</a>
+<div class="doc">
+  <nav class="doc__side" aria-label="Seções"><a href="index.html">Voltar para a página</a><a href="#s1">01 Que dados</a><a href="#s2">02 Para quê</a><a href="#s3">03 Onde ficam</a><a href="#s4">04 Seus direitos</a><a href="#s5">05 Contato</a></nav>
+  <main id="texto">
+    <p class="meta">Atualizada em 2 de dezembro de 2026 · leitura de 2 minutos</p>
+    <h1>Política de privacidade da Marmita Esperta</h1>
+    <p>Este texto explica, sem juridiquês, o que acontece com os dados de quem pede o nosso guia. A Marmita Esperta é uma marca fictícia, criada para demonstração; num site real, este texto é revisado com o cliente.</p>
+    <h2 id="s1"><span>01</span>Que dados pedimos</h2>
+    <p>Nome, e-mail e WhatsApp. Nada além disso. Não pedimos CPF, endereço nem data de nascimento.</p>
+    <h2 id="s2"><span>02</span>Para que usamos</h2>
+    <p>Para mandar o guia que você pediu e, se você aceitou, até duas mensagens por semana com cardápio e preço. A base legal é o seu consentimento (art. 7º, I, da LGPD), que você pode retirar a qualquer momento.</p>
+    <h2 id="s3"><span>03</span>Onde ficam guardados</h2>
+    <p>Num banco de dados com acesso restrito à dona do negócio. Não vendemos, não emprestamos e não compartilhamos sua lista com ninguém.</p>
+    <h2 id="s4"><span>04</span>Seus direitos</h2>
+    <p>Você pode pedir para ver, corrigir ou apagar seus dados. O painel do negócio tem um botão para apagar um contato inteiro, e fazemos isso em até 48 horas depois do pedido.</p>
+    <h2 id="s5"><span>05</span>Como falar com a gente</h2>
+    <p>Responda qualquer e-mail nosso com a palavra “privacidade” ou mande mensagem no WhatsApp do negócio.</p>
+  </main>
+</div>
 </body>
 </html>
