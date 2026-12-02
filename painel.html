@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Painel de contatos · Marmita Esperta (demo)</title>
+<meta name="theme-color" content="#17251c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f3f5f2;--surface:#fff;--fg:#17251c;--muted:#5b6b60;--line:#dfe5dc;--brand:#24543a;--brand-fg:#fff;--accent:#ff8a3d;--soft:#e7efe3;--wa:#1f9d55;--danger:#c2341b;
+--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1511;--surface:#18211b;--fg:#e9f1ea;--muted:#a5b4a8;--line:#2a372e;--brand:#3b8a5e;--soft:#1f2b23;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--fg);color:var(--bg);padding-block:14px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:19px;margin:0;display:flex;align-items:center;gap:8px}
+.top a{color:var(--bg);font-weight:700;font-size:14px}
+.mode{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13.5px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;font-size:13.5px;border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none}
+.btn.main{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.danger{color:var(--danger)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.funnel{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.funnel button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.funnel button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.funnel small{opacity:.7;margin-left:4px}
+.search{margin-top:10px}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+.list{display:grid;gap:10px;margin-top:12px;padding-bottom:40px}
+.lead{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.lead.new{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.lead .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.lead h3{margin:0;font-size:16px}
+.lead .meta{font-size:13px;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tg{font-size:12px;font-weight:700;background:var(--soft);color:var(--brand);border-radius:6px;padding:2px 8px}
+.st{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.pin{border:0;background:none;font-size:18px;cursor:pointer;padding:0 2px;line-height:1}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--surface);border-radius:20px 20px 0 0;max-height:90vh;overflow:auto;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet .wrap{max-width:620px;display:grid;gap:12px}
+.sheet h2{margin:0;font-size:21px}
+label{font-size:13px;font-weight:700;display:grid;gap:5px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--fg);color:var(--bg);border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;max-width:calc(100% - 32px)}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><h1>🥗 Painel de contatos</h1><a href="index.html">Ver a landing</a></div></div>
+<main class="wrap">
+  <div class="mode"><b>Demonstração em modo teste.</b> Os contatos ficam só neste aparelho. No sistema do cliente, o painel tem login, fica no Firebase em nome dele e avisa no celular a cada novo cadastro.</div>
+  <div class="bar">
+    <button class="btn main" type="button" id="notifBtn">🔔 Ativar avisos de novos contatos</button>
+    <button class="btn" type="button" id="simBtn">Simular novo cadastro</button>
+    <button class="btn" type="button" id="csvBtn">Exportar planilha</button>
+    <button class="btn" type="button" id="installBtn" hidden>Instalar no celular</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="funnel" id="funnel" role="group" aria-label="Filtrar por etapa"></div>
+  <div class="search"><input id="q" type="search" placeholder="Buscar por nome, e-mail, telefone ou tag" aria-label="Buscar contato"></div>
+  <div class="list" id="list"></div>
+</main>
+
+<div class="sheet-bg" id="bg" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sT" hidden><div class="wrap">
+  <div class="row" style="justify-content:space-between"><h2 id="sT">Contato</h2><button class="btn" type="button" id="sClose">Fechar</button></div>
+  <div class="meta" id="sMeta"></div>
+  <label>Etapa do funil<select id="sStage"></select></label>
+  <label>Tags (separe por vírgula)<input id="sTags" placeholder="e-book, quente, indicação"></label>
+  <label>Anotações<textarea id="sNote" rows="3" placeholder="Ex.: pediu orçamento para 10 marmitas por semana"></textarea></label>
+  <label>Lembrete<input id="sRem" type="date"></label>
+  <div class="row"><button class="btn main" type="button" id="sSave">Salvar</button><button class="btn danger" type="button" id="sDel">Excluir contato (LGPD)</button></div>
+  <p class="note">“Excluir contato” apaga todos os dados da pessoa, como pede a LGPD quando ela solicita.</p>
+</div></div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id), LS="demo-captura-leads-v1";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STAGES=[["novo","Novo","#fff1cc","#7a5600"],["contato","Em contato","#e0ecff","#1f4f99"],["interessado","Interessado","#f1e4ff","#6a2f99"],["cliente","Cliente","#dff3e6","#1f6a3d"],["perdido","Perdido","#f1f1f1","#666"]];
+const SRC=["Instagram","Site","Anúncio Meta","Google","Indicação"];
+const NAMES=["Mariana Lopes","João Pedro Silva","Camila Rocha","Rafael Teixeira","Bianca Moura","Thiago Ramos","Larissa Prado","Felipe Andrade","Juliana Castro","Bruno Almeida","Patrícia Gomes","Lucas Barros"];
+function sample(){ const now=Date.now(); return NAMES.slice(0,9).map((n,i)=>({id:"s"+i,name:n,email:n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ /g,".")+"@exemplo.com",phone:"0000000000"+i,
+  at:new Date(now-(i*7+1)*3600e3).toISOString(),stage:["novo","novo","contato","interessado","cliente","novo","contato","perdido","interessado"][i],tags:i%3?["e-book"]:["e-book","quente"],pin:i===3,note:i===3?"Quer 10 marmitas por semana para a equipe.":"",source:SRC[i%5],consent:true,rem:""})); }
+let L; try{ L=JSON.parse(localStorage.getItem(LS)); }catch{} if(!Array.isArray(L)) L=sample();
+let filter="todos", editing=null;
+function save(){ try{ localStorage.setItem(LS,JSON.stringify(L)); }catch{} }
+function toast(t){ const e=$("toast"); e.textContent=t; e.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>e.hidden=true,2800); }
+function ago(iso){ const m=Math.round((Date.now()-new Date(iso))/60000); return m<1?"agora":m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} d`; }
+const fmtPhone=p=>p.length>=10?`(${p.slice(0,2)}) ${p.slice(2,p.length-4)}-${p.slice(-4)}`:p;
+
+function pullPending(){
+  let p=[]; try{ p=JSON.parse(localStorage.getItem(LS+"-pending"))||[]; localStorage.removeItem(LS+"-pending"); }catch{}
+  if(p.length){ L=[...p,...L]; save(); notify(p.length===1?`${p[0].name} acabou de se cadastrar`:`${p.length} novos cadastros`); }
+}
+function notify(body){
+  toast("🔔 Você tem novos dados coletados!");
+  try{ if("Notification" in window && Notification.permission==="granted"){
+    navigator.serviceWorker?.getRegistration().then(r=> r ? r.showNotification("Você tem novos dados coletados!",{body,icon:"icon.svg",tag:"lead"}) : new Notification("Você tem novos dados coletados!",{body}));
+  } }catch{}
+}
+
+function render(){
+  const today=L.filter(l=>Date.now()-new Date(l.at)<864e5).length;
+  const conv=L.length?Math.round(L.filter(l=>l.stage==="cliente").length/L.length*100):0;
+  const top=Object.entries(L.reduce((a,l)=>(a[l.source]=(a[l.source]||0)+1,a),{})).sort((a,b)=>b[1]-a[1])[0];
+  $("stats").innerHTML=`<div class="stat"><b>${L.length}</b><span>contatos no total</span></div><div class="stat"><b>${today}</b><span>nas últimas 24 h</span></div><div class="stat"><b>${conv}%</b><span>viraram clientes</span></div><div class="stat"><b>${esc(top?top[0]:"—")}</b><span>origem que mais traz</span></div>`;
+  $("funnel").innerHTML=[["todos","Todos"],...STAGES].map(s=>`<button type="button" data-f="${s[0]}" aria-pressed="${filter===s[0]}">${s[1]}<small>${s[0]==="todos"?L.length:L.filter(l=>l.stage===s[0]).length}</small></button>`).join("");
+  const q=$("q").value.trim().toLowerCase();
+  const rows=L.filter(l=>(filter==="todos"||l.stage===filter)&&(!q||[l.name,l.email,l.phone,...l.tags].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>(b.pin-a.pin)||(new Date(b.at)-new Date(a.at)));
+  $("list").innerHTML=rows.length?rows.map(l=>{ const st=STAGES.find(s=>s[0]===l.stage);
+    const first=l.name.split(" ")[0];
+    const waMsg=`Oi, ${first}! Aqui é da Marmita Esperta. Vi que você baixou nosso guia de marmitas. Conseguiu abrir? Posso te ajudar a montar o primeiro cardápio?`;
+    const mail=`mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent("Seu guia de marmitas chegou?")}&body=${encodeURIComponent(`Oi, ${first}!\n\nPassando para saber se você conseguiu baixar o guia. Qualquer dúvida é só responder este e-mail.\n\nAbraço,\nMarmita Esperta`)}`;
+    return `<article class="lead${l.fresh?" new":""}"><div class="hd"><div><h3>${esc(l.name)}</h3><div class="meta">${esc(fmtPhone(l.phone))} · ${esc(l.email)}</div><div class="meta">${ago(l.at)} · origem: ${esc(l.source)}${l.rem?` · lembrete ${esc(l.rem.split("-").reverse().join("/"))}`:""}</div></div>
+      <div class="row"><span class="st" style="background:${st[2]};color:${st[3]}">${st[1]}</span><button class="pin" type="button" data-pin="${l.id}" aria-pressed="${l.pin}" aria-label="${l.pin?"Desafixar":"Fixar no topo"}">${l.pin?"📌":"📍"}</button></div></div>
+      ${l.note?`<div class="meta" style="color:var(--fg)">📝 ${esc(l.note)}</div>`:""}
+      <div class="tags">${l.tags.map(t=>`<span class="tg">${esc(t)}</span>`).join("")}</div>
+      <div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waMsg)}">WhatsApp</a><a class="btn" href="${mail}">E-mail</a><button class="btn" type="button" data-next="${l.id}">Avançar etapa →</button><button class="btn" type="button" data-ed="${l.id}">Detalhes</button></div></article>`;}).join("")
+    :`<div class="empty">Nenhum contato aqui. Cadastre-se na <a href="index.html">landing</a> ou toque em “Simular novo cadastro”.</div>`;
+}
+function openEd(id){ const l=L.find(x=>x.id===id); editing=l; l.fresh=false;
+  $("sT").textContent=l.name; $("sMeta").innerHTML=`${esc(fmtPhone(l.phone))} · ${esc(l.email)}<br>Cadastrado em ${new Date(l.at).toLocaleString("pt-BR")} · aceite LGPD: ${l.consent?"sim":"não"}`;
+  $("sStage").innerHTML=STAGES.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join(""); $("sStage").value=l.stage;
+  $("sTags").value=l.tags.join(", "); $("sNote").value=l.note||""; $("sRem").value=l.rem||""; $("sDel").textContent="Excluir contato (LGPD)"; $("sDel").dataset.armed="";
+  $("sheet").hidden=$("bg").hidden=false; }
+function closeEd(){ $("sheet").hidden=$("bg").hidden=true; editing=null; save(); render(); }
+$("sSave").onclick=()=>{ Object.assign(editing,{stage:$("sStage").value,tags:$("sTags").value.split(",").map(t=>t.trim()).filter(Boolean),note:$("sNote").value.trim(),rem:$("sRem").value}); closeEd(); toast("Contato salvo"); };
+$("sDel").onclick=()=>{ if(!$("sDel").dataset.armed){ $("sDel").dataset.armed="1"; $("sDel").textContent="Toque de novo para apagar tudo"; return; } L=L.filter(x=>x!==editing); closeEd(); toast("Contato e dados apagados"); };
+$("sClose").onclick=$("bg").onclick=closeEd;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && editing) closeEd(); });
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-f]"); if(f){ filter=f.dataset.f; render(); return; }
+  const p=e.target.closest("[data-pin]"); if(p){ const l=L.find(x=>x.id===p.dataset.pin); l.pin=!l.pin; save(); render(); return; }
+  const n=e.target.closest("[data-next]"); if(n){ const l=L.find(x=>x.id===n.dataset.next); const i=STAGES.findIndex(s=>s[0]===l.stage); l.stage=STAGES[Math.min(i+1,3)][0]; l.fresh=false; save(); render(); toast(`${l.name.split(" ")[0]}: ${STAGES.find(s=>s[0]===l.stage)[1]}`); return; }
+  const d=e.target.closest("[data-ed]"); if(d){ openEd(d.dataset.ed); }
+});
+$("q").addEventListener("input",render);
+$("simBtn").onclick=()=>{ const n=NAMES[Math.floor(Math.random()*NAMES.length)];
+  L.unshift({id:"l"+Date.now().toString(36),name:n,email:n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ /g,".")+"@exemplo.com",phone:"00000000000",at:new Date().toISOString(),stage:"novo",tags:["e-book"],pin:false,note:"",source:SRC[Math.floor(Math.random()*5)],consent:true,fresh:true,rem:""});
+  save(); render(); notify(`${n} acabou de se cadastrar`); };
+$("csvBtn").onclick=()=>{ const head=["Nome","E-mail","WhatsApp","Etapa","Tags","Origem","Cadastro","Anotações"];
+  const rows=L.map(l=>[l.name,l.email,l.phone,STAGES.find(s=>s[0]===l.stage)[1],l.tags.join(" | "),l.source,new Date(l.at).toLocaleString("pt-BR"),l.note||""]);
+  const csv="﻿"+[head,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="contatos.csv"; a.click(); toast("Planilha baixada"); };
+function notifState(){ if(!("Notification" in window)){ $("notifBtn").textContent="🔔 Avisos: instale o app no celular"; return; }
+  if(Notification.permission==="granted") $("notifBtn").textContent="🔔 Avisos ativados"; if(Notification.permission==="denied") $("notifBtn").textContent="🔕 Avisos bloqueados no navegador"; }
+$("notifBtn").onclick=async()=>{ if(!("Notification" in window)){ toast("No iPhone, primeiro adicione o painel à tela de início."); return; }
+  const r=await Notification.requestPermission(); notifState(); if(r==="granted") notify("Pronto! Você vai ser avisado a cada novo contato."); };
+let deferred; addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; $("installBtn").hidden=false; });
+$("installBtn").onclick=()=>{ deferred?.prompt(); };
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+addEventListener("storage",e=>{ if(e.key===LS+"-pending"&&e.newValue){ pullPending(); render(); } });
+addEventListener("focus",()=>{ pullPending(); render(); });
+pullPending(); notifState(); render();
+})();
+</script>
+</body>
+</html>
